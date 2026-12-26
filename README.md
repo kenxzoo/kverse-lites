@@ -7,7 +7,7 @@ Ubuntu 24.04 x86_64, akses root, RAM minimal 1 GB, dan token Cloudflare Tunnel.
 
 ```bash
 apt update && apt install -y git
-git clone https://github.com/kenxzoo/kverse.git && cd kverse
+git clone https://github.com/kenxzoo/kverse-lites.git && cd kverse-lites
 bash install.sh
 ```
 
