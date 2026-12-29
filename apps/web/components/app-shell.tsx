@@ -10,6 +10,7 @@ import { APP_VERSION } from "@/lib/version";
 import { cn } from "@/lib/utils";
 import { CommandPalette } from "./command-palette";
 import { Logo } from "./logo";
+import { LanguageSwitcher } from "./i18n";
 import { ThemeToggle } from "./theme";
 import { UserProvider } from "./user-context";
 import { Button } from "./ui/button";
@@ -125,6 +126,7 @@ export function AppShell({ user, children }: { user: Me; children: React.ReactNo
               <kbd className="hidden rounded border border-fg/15 px-1.5 py-0.5 text-[10px] sm:block">Ctrl K</kbd>
             </button>
             <div className="ml-auto flex shrink-0 items-center gap-2">
+              <LanguageSwitcher />
               <ThemeToggle />
               <div className="hidden items-center gap-2 pl-2 sm:flex">
                 <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet text-sm font-bold text-white" aria-hidden>{user.username[0]?.toUpperCase()}</div>

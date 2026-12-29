@@ -1,4 +1,5 @@
 "use client";
+import { LanguageSwitcher } from "@/components/i18n";
 import { KeyRound, Lock, User } from "lucide-react";
 import * as React from "react";
 import { CinematicBg } from "@/components/cinematic-bg";
@@ -50,7 +51,7 @@ export function LoginView() {
   return (
     <div className="relative min-h-[100dvh]">
       <CinematicBg />
-      <div className="absolute right-4 top-4 z-10"><ThemeToggle /></div>
+      <div className="absolute right-4 top-4 z-10 flex items-center gap-2"><LanguageSwitcher /><ThemeToggle /></div>
 
       <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-md flex-col justify-center px-4 py-12 sm:px-6">
         <div className="mb-8 flex items-center gap-3">
