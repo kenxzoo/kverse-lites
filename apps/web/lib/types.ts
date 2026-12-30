@@ -1,6 +1,6 @@
 export type Status = "INSTALLING" | "INSTALL_FAILED" | "OFFLINE" | "STARTING" | "RUNNING" | "STOPPING" | "ERROR";
 
-export interface LiveStats {
+export interface LiveStats { uptime?: number;
   cpu: number;
   memBytes: number;
   memLimit: number;
