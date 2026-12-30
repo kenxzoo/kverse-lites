@@ -197,7 +197,6 @@ async function onNodeMessage(node: NodeConn, raw: string): Promise<void> {
       const s = {
         cpu: Number(d.cpu) || 0,
         memBytes: Number(d.memBytes) || 0,
-        uptime: Number(d.uptime) || 0,
         memLimit: Number(d.memLimit) || 0,
         netRx: Number(d.netRx) || 0,
         netTx: Number(d.netTx) || 0,

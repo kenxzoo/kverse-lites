@@ -67,7 +67,7 @@ func (c *Console) Feed(b []byte) {
 func (c *Console) History() []string {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return append([]string{}, c.ring...)
+	return append([]string(nil), c.ring...)
 }
 
 // SetStdin mengganti koneksi stdin (nil saat container berhenti).

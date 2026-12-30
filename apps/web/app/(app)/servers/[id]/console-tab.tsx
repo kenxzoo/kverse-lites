@@ -1,5 +1,5 @@
 "use client";
-import { Clock, ChevronRight, Cpu, HardDrive, MemoryStick, Network, Wifi, WifiOff } from "lucide-react";
+import { ChevronRight, Cpu, HardDrive, MemoryStick, Network, Wifi, WifiOff } from "lucide-react";
 import * as React from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card } from "@/components/ui/card";
@@ -46,9 +46,6 @@ const Line = React.memo(function Line({ text }: { text: string }) {
     </div>
   );
 });
-
-const formatUptime = (s: number) =>
-  `${s >= 86400 ? `${Math.floor(s / 86400)}d ` : ""}${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`;
 
 interface Pt { t: string; cpu: number; mem: number }
 
@@ -154,7 +151,6 @@ export function ConsoleTab({ server, status, onStatus }: { server: ServerDTO; st
 
   const live = status === "RUNNING" || status === "STARTING" || status === "STOPPING";
   const tiles = [
-    { icon: Clock, label: "Uptime", value: live && stats?.uptime != null ? formatUptime(stats.uptime) : "—", sub: live ? "sejak start" : "tidak aktif" },
     { icon: Cpu, label: "CPU", value: live ? `${(stats?.cpu ?? 0).toFixed(1)}%` : "—", sub: server.limits.cpuPercent > 0 ? `batas ${server.limits.cpuPercent}%` : "tanpa batas" },
     { icon: MemoryStick, label: "RAM", value: live ? formatBytes(stats?.memBytes ?? 0) : "—", sub: server.limits.memoryMb > 0 ? `batas ${formatMb(server.limits.memoryMb)}` : "tanpa batas" },
     { icon: HardDrive, label: "Disk", value: formatBytes(stats?.diskBytes ?? 0), sub: server.limits.diskMb > 0 ? `batas ${formatMb(server.limits.diskMb)}` : "tanpa batas" },
@@ -164,7 +160,7 @@ export function ConsoleTab({ server, status, onStatus }: { server: ServerDTO; st
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5 [&>*:first-child]:col-span-2 lg:[&>*:first-child]:col-span-1">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((t) => (
           <Card key={t.label} className="min-w-0 p-3 sm:p-4">
             <div className="flex items-center justify-between text-[11px] uppercase tracking-wide text-muted sm:text-xs">{t.label}<t.icon className="h-4 w-4 text-neon-cyan" /></div>

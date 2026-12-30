@@ -260,7 +260,6 @@ func (s *Server) doInstall(cfg ServerCfg) bool {
 // statsLoop menjumlahkan CPU dan RSS seluruh proses dalam group, serta menegakkan batas RAM.
 func (s *Server) statsLoop(stop chan struct{}, pgid int) {
 	var last uint64
-	started := time.Now()
 	t := time.NewTicker(2 * time.Second)
 	defer t.Stop()
 	for n := 0; ; n++ {
@@ -299,7 +298,7 @@ func (s *Server) statsLoop(stop chan struct{}, pgid int) {
 		}
 		if s.subscribed.Load() || n%8 == 0 {
 			s.m.send("stats", map[string]any{"serverId": s.id, "cpu": cpu, "memBytes": rss, "memLimit": limit,
-				"uptime": int64(time.Since(started).Seconds()), "netRx": 0, "netTx": 0, "diskBytes": s.diskBytes.Load()}, true)
+				"netRx": 0, "netTx": 0, "diskBytes": s.diskBytes.Load()}, true)
 		}
 	}
 }

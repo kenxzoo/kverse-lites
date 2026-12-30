@@ -1,7 +1,6 @@
 "use client";
 import { Languages } from "lucide-react";
 import * as React from "react";
-import { EN } from "./i18n-en";
 
 const LANGS = [["en", "English"], ["zh", "中文"], ["hi", "हिन्दी"], ["es", "Español"], ["ar", "العربية"], ["fr", "Français"], ["bn", "বাংলা"], ["pt", "Português"], ["ru", "Русский"], ["id", "Indonesia"]];
 // urutan kolom: id|en|zh|hi|es|ar|fr|bn|pt|ru
@@ -48,14 +47,7 @@ function tr(node: Node, key: string, value: string) {
   const prev = m.get(key);
   const src: string = prev && prev.out === value ? prev.src : value;
   const hit = DICT.get(src.trim())?.[COL.indexOf(lang)];
-  const key_ = src.trim().replace(/\s+/g, " ");
-  // bahasa selain Indonesia yang belum punya terjemahan memakai bahasa Inggris
-  let en = lang === "id" ? undefined : EN[key_];
-  if (!hit && !en && lang !== "id") {
-    const x = key_.replace(/^batas (?=[\d.])/, "limit ").replace(/^Tanpa batas$|^tanpa batas$/, "unlimited");
-    if (x !== key_) en = x;
-  }
-  const out = hit || en ? src.replace(src.trim(), () => (hit ?? en)!) : src;
+  const out = hit ? src.replace(src.trim(), hit) : src;
   m.set(key, { src, out });
   return out;
 }
